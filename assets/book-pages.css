@@ -149,20 +149,20 @@ body {
 }
 
 .copyright-page .edition {
-  margin-bottom: 13.7cqw;
+  margin-bottom: clamp(1.5rem, 6cqw, 4rem);
 }
 
 .copyright-page .isbn {
-  margin-bottom: 8.1cqw;
+  margin-bottom: clamp(1.5rem, 4cqw, 3rem);
 }
 
 .copyright-page address {
-  margin-bottom: 13cqw;
+  margin-bottom: clamp(1.5rem, 5cqw, 3.5rem);
   font-style: normal;
 }
 
 .copyright-page .contact {
-  margin-bottom: 6.8cqw;
+  margin-bottom: clamp(1.5rem, 4cqw, 3rem);
 }
 
 .copyright-page .rights {
@@ -201,7 +201,8 @@ body {
 }
 
 .contents-list .toc-label {
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contents-list .toc-leader {
@@ -212,6 +213,7 @@ body {
 }
 
 .contents-list .toc-folio {
+  flex: none;
   min-width: 2.4cqw;
   text-align: right;
 }
@@ -2981,11 +2983,15 @@ section[data-section-id="pg013_sec001"] .page-inner {
 .book-page {
   width: min(calc(100% - 2rem), var(--book-layout-max-width));
   max-width: var(--book-layout-max-width);
-  min-height: calc(100dvh - 5rem);
+  min-height: calc(100dvh - var(--nav-height, 0px));
   aspect-ratio: auto;
   overflow: visible;
   font-size: clamp(1rem, 1.5cqw, 1.25rem) !important;
   line-height: 1.5;
+}
+
+body[data-activity-dock] .book-page {
+  min-height: calc(100dvh - var(--nav-height, 0px) - 3.75rem);
 }
 
 .book-page > .page-inner {
@@ -2993,7 +2999,7 @@ section[data-section-id="pg013_sec001"] .page-inner {
   inset: auto !important;
   width: 100%;
   min-height: inherit;
-  padding: clamp(1.5rem, 4cqw, 4rem) clamp(1.25rem, 5cqw, 5rem) clamp(6.5rem, 7cqw, 7rem);
+  padding: clamp(1.5rem, 4cqw, 4rem) clamp(1.25rem, 5cqw, 5rem) clamp(1.5rem, 4cqw, 4rem);
   overflow: visible !important;
 }
 
@@ -3032,17 +3038,30 @@ section[data-section-id="pg013_sec001"] .page-inner {
   max-width: 100%;
 }
 
+/* The front matter can use more of a wide reader without scaling artwork
+ * throughout the lessons. Keep its print-derived spacing from growing with it. */
+@media (min-width: 641px) {
+  .book-page:is(.frontmatter-page, .contents-page) {
+    --book-layout-max-width: 90rem;
+  }
+}
+
+.contents-list,
+.contents-list.compact {
+  gap: clamp(0.35rem, 0.8cqw, 0.75rem);
+  font-size: clamp(1rem, 1.5cqw, 1.25rem);
+}
+
 @media (max-width: 640px) {
   .book-page {
     width: calc(100% - 1rem);
-    min-height: calc(100dvh - 6.5rem);
     font-size: 16px !important;
     line-height: 1.5 !important;
   }
 
   .book-page > .page-inner {
     min-height: inherit;
-    padding: 1.25rem 1rem 7.5rem;
+    padding: 1.25rem 1rem;
   }
 
   .book-page :is(p, li, dt, dd, td, th, figcaption, label) {
